@@ -1,69 +1,120 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { BookOpen, CheckCircle2, Clock, FileText, ShieldCheck } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="flex min-h-screen flex-col bg-slate-50">
+      <header className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
+              U
+            </span>
+            <div>
+              <p className="text-base font-semibold text-slate-900">UNISOLE Internship Tracker</p>
+              <p className="text-xs text-slate-500">UNISOLE Skill AI Labs · Himachal Pradesh</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Link href="/login">
+              <Button variant="outline" size="sm">
+                Sign in
+              </Button>
+            </Link>
+            <Link href="/join">
+              <Button size="sm">Join with College Code</Button>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-4 py-12">
+        <section className="mx-auto max-w-3xl text-center">
+          <p className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-800">
+            NEP 2020 Undergraduate Internship Compliance
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            Logbook, Verified Hours &amp; Final Report — in One Place
+          </h1>
+          <p className="mt-4 text-base text-slate-600 sm:text-lg">
+            Track theory, practical, and field-work hours from your phone. Get mentor and college
+            coordinator verification, and export your college-formatted logbook, report, and
+            QR-verified certificate.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/login">
+              <Button size="lg">Open Dashboard</Button>
+            </Link>
+            <Link href="/register">
+              <Button variant="outline" size="lg">
+                New Student Sign Up
+              </Button>
+            </Link>
+          </div>
+        </section>
+
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Card>
+            <CardHeader>
+              <Clock className="mb-2 h-6 w-6 text-indigo-600" />
+              <CardTitle>30-Second Logging</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-slate-600">
+              Record theory, practical, and field-work hours on mobile with automatic cap and
+              overlap checks.
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CheckCircle2 className="mb-2 h-6 w-6 text-emerald-600" />
+              <CardTitle>2-Level Verification</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-slate-600">
+              Only verified hours count toward completion: UNISOLE mentor review followed by college
+              coordinator sign-off.
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <BookOpen className="mb-2 h-6 w-6 text-amber-600" />
+              <CardTitle>Auto Logbook &amp; Report</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-slate-600">
+              Compile weekly logbook PDFs and chapter-by-chapter reports (PDF &amp; DOCX) directly
+              from verified entries.
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <ShieldCheck className="mb-2 h-6 w-6 text-indigo-600" />
+              <CardTitle>QR Verification</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-slate-600">
+              Issued certificates include a tamper-evident QR code linked to a public verification
+              page.
+            </CardContent>
+          </Card>
+        </section>
       </main>
+
+      <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4">
+          <span>© 2026 UNISOLE Skill AI Labs</span>
+          <div className="flex items-center gap-4">
+            <Link href="/privacy" className="hover:text-slate-900 underline-offset-4 hover:underline">
+              Privacy Note
+            </Link>
+            <Link href="/login" className="flex items-center gap-1 hover:text-slate-900">
+              <FileText className="h-3.5 w-3.5" /> Sign in
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
